@@ -45,6 +45,35 @@ jobs:
           node-version: "22"
       - name: Check compendium JavaScript syntax
         run: node --check souls-catalog.js
+      - name: Check browser terminal JavaScript syntax
+        run: node --check terminal-app.js
+      - name: Check browser terminal page wiring
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class TerminalPageCheck(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.sources = set()
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      src = dict(attrs).get("src")
+                      if src:
+                          self.sources.add(src)
+
+          page = Path("terminal.html").read_text(encoding="utf-8")
+          parser = TerminalPageCheck()
+          parser.feed(page)
+          parser.close()
+          required = {"souls-catalog.js", "terminal-app.js"}
+          if not required.issubset(parser.sources):
+              raise SystemExit(f"Missing terminal script references: {required - parser.sources}")
+          if 'id="view"' not in page or 'id="nav"' not in page:
+              raise SystemExit("Browser terminal navigation containers are missing")
+          print("Browser terminal page wiring OK")
+          PY
       - name: Check page script syntax
         run: |
           python - <<'PY'
