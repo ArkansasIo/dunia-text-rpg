@@ -1,0 +1,74 @@
+name: Validate Dunia
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+
+          files = sorted(Path(".").glob("*.py"))
+          if not files:
+              raise SystemExit("No Python source files found")
+          failures = []
+          for path in files:
+              try:
+                  ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+                  print(f"OK: {path}")
+              except (SyntaxError, UnicodeDecodeError) as exc:
+                  failures.append(f"{path}: {exc}")
+          if failures:
+              raise SystemExit("\\n".join(failures))
+          PY
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Check compendium JavaScript syntax
+        run: node --check souls-catalog.js
+      - name: Check page script syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class PageCheck(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.scripts = 0
+                  self.has_catalog = False
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.scripts += 1
+                      if dict(attrs).get("src") == "souls-catalog.js":
+                          self.has_catalog = True
+
+          page = Path("index.html").read_text(encoding="utf-8")
+          parser = PageCheck()
+          parser.feed(page)
+          parser.close()
+          if not parser.has_catalog:
+              raise SystemExit("index.html does not load souls-catalog.js")
+          if 'id="cards"' not in page or 'id="nav"' not in page:
+              raise SystemExit("Required compendium navigation/content containers are missing")
+          print(f"HTML parsed; {parser.scripts} script element(s); catalog reference present")
+          PY
