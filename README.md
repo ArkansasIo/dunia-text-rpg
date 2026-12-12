@@ -17,3 +17,22 @@ The browser compendium is served by GitHub Pages from `index.html`; its content 
 ## Original Python game
 
 The original gameplay remains in the Python source files. GitHub Pages serves static files only; it does not execute the Python game. See the source modules for the original game implementation.
+
+## Python terminal interface
+
+Launch the interactive terminal menu from the repository directory:
+
+```bash
+python terminal.py
+```
+
+The menu can launch the original Python RPG, open the Ashen Realms browser compendium, list local character save files, show the gameplay command reference, and run basic project diagnostics. It uses only the Python standard library and works on Windows, macOS, and Linux.
+
+Direct launch and diagnostics are also available:
+
+```bash
+python terminal.py --play
+python terminal.py --diagnostics
+```
+
+Character save files are local files in the project directory. Back them up before moving or deleting the repository.
