@@ -36,3 +36,20 @@ python terminal.py --diagnostics
 ```
 
 Character save files are local files in the project directory. Back them up before moving or deleting the repository.
+
+## MMORPG browser systems expansion
+
+The browser terminal now includes an original MMORPG-style interface layer and local gameplay modules for:
+
+- Character HUD, resource frames, minimap panel and quick-access action dock
+- Talent specializations and role paths
+- Two-primary-profession selection, three secondary trades, gathering and crafting prototypes
+- Guild roster, recruitment, treasury and perks
+- Five-character NPC group formation and activity queue simulation
+- Battleground and duel simulations with honor and rating
+- Faction reputation and daily contracts
+- Mount, companion and outfit collections with appearance selection
+- Personal housing, decorations and neighborhood contributions
+- Local mailbox, simulated auction house, achievements and world events
+
+Open `terminal.html` on GitHub Pages to use the browser interface. These new features currently persist in browser local storage and are single-player simulations. Real multiplayer, shared guilds, cross-player mail, live matchmaking, server-authoritative combat, auction markets and persistent housing neighborhoods require a separately hosted backend and database; GitHub Pages alone cannot provide those services. The UI and gameplay conventions are original Dunia implementations inspired by established MMORPG design patterns, not Blizzard assets or copied World of Warcraft content.
