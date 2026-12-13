@@ -63,7 +63,7 @@ jobs:
                   if tag == "script":
                       src = dict(attrs).get("src")
                       if src:
-                          self.sources.add(src)
+                          self.sources.add(src.removeprefix('./'))
 
           page = Path("terminal.html").read_text(encoding="utf-8")
           parser = TerminalPageCheck()
