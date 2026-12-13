@@ -12,7 +12,7 @@ The repository now includes an original dark-fantasy Soulslike compendium for th
 - Multi-stage arc-boss storylines and objectives
 - Regions, enemy families, dungeons, crafting materials, relics, spirit summons and endings
 
-The browser compendium is served by GitHub Pages from `index.html`; its content database is in `souls-catalog.js`. These are original Dunia names and lore inspired by the broad dark-fantasy action-RPG genre, not a reproduction of another game's full catalog.
+The GitHub Pages site uses a retro Python/DOS-inspired green-screen interface. The compendium is served from `index.html`, the browser RPG terminal is at `terminal.html`, and the shared content database is `souls-catalog.js`. The interface uses browser JavaScript for static hosting; the original Python game remains separate. These are original Dunia names and lore inspired by the broad dark-fantasy action-RPG genre, not a reproduction of another game's full catalog.
 
 ## Original Python game
 
