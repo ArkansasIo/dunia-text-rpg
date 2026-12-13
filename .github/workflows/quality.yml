@@ -47,6 +47,8 @@ jobs:
         run: node --check souls-catalog.js
       - name: Check browser terminal JavaScript syntax
         run: node --check terminal-app.js
+          node --check mmo-systems.js
+          node --check mmo-hud.js
       - name: Check browser terminal page wiring
         run: |
           python - <<'PY'
@@ -67,9 +69,11 @@ jobs:
           parser = TerminalPageCheck()
           parser.feed(page)
           parser.close()
-          required = {"souls-catalog.js", "terminal-app.js"}
+          required = {"souls-catalog.js", "terminal-app.js", "mmo-systems.js", "mmo-hud.js"}
           if not required.issubset(parser.sources):
               raise SystemExit(f"Missing terminal script references: {required - parser.sources}")
+          if 'href="./mmo-ui.css"' not in page:
+              raise SystemExit("MMO interface stylesheet is not linked")
           if 'id="view"' not in page or 'id="nav"' not in page:
               raise SystemExit("Browser terminal navigation containers are missing")
           print("Browser terminal page wiring OK")
